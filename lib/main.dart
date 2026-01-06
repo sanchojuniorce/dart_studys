@@ -5,6 +5,15 @@ void main() {
 }
 
 class PerguntaApp extends StatelessWidget {
+  void responder() {
+    print('Pergunta respondida!');
+  }
+
+  void Function() funcaoQueRetornaUmaOutraFuncao() {
+    return () {
+      print('Pergunta respondida #02!');
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,15 +32,15 @@ class PerguntaApp extends StatelessWidget {
             Text(perguntas.elementAt(0)),
             ElevatedButton(
               child: Text('Resposta 1'),
-              onPressed: null,
+              onPressed: responder,
             ),
             ElevatedButton(
               child: Text('Resposta 2'),
-              onPressed: null,
+              onPressed: funcaoQueRetornaUmaOutraFuncao(),
             ),
             ElevatedButton(
               child: Text('Resposta 3'),
-              onPressed: null,
+              onPressed: () => print('Resposta 3!!!'),
             ),
           ],
         ),
